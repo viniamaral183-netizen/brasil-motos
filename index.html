@@ -410,6 +410,12 @@ footer::before{background:linear-gradient(90deg,var(--green),var(--yellow),var(-
 .cz-r{border:0;background:none;color:var(--blue);font:500 .85rem Outfit,sans-serif;cursor:pointer;text-decoration:underline;white-space:nowrap}
 .cnote{text-align:center;font-size:.8rem;color:var(--mut);margin:.6rem 0 .9rem}
 .crop .row{justify-content:center}
+.xl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem;margin:0 0 1rem}
+.xi{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.xi img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#e3e6ea}
+.xi div{display:flex;gap:.3rem;padding:.45rem}
+.xi .btn{flex:1;padding:.4rem .3rem;font-size:.78rem}
+.xi.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
 .cprev{display:flex;align-items:center;gap:1rem;margin:.2rem 0 1rem;padding:.7rem;border:1px solid var(--line);border-radius:14px;background:#fff}
 .cprev img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;flex:none}
 .cprev div{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem}.cprev b{font-weight:600;font-size:.92rem}
@@ -541,7 +547,7 @@ footer::before{background:linear-gradient(90deg,var(--green),var(--yellow),var(-
       <div><label for="fu">ou colar o link da foto</label><input id="fu" placeholder="https://..."></div>
     </div>
     <div class="crop" id="crop" hidden>
-      <div class="crop-h"><b>Ajuste a foto principal</b><span>Arraste para escolher a parte. Use o zoom para aproximar ou afastar.</span></div>
+      <div class="crop-h"><b id="cropT">Ajuste a foto principal</b><span>Arraste para escolher a parte. Use o zoom para aproximar ou afastar.</span></div>
       <div class="cframe" id="cframe" tabindex="0" aria-label="Área de ajuste da foto. Arraste para mover."><img id="cimg" alt="" draggable="false"><span class="cgrid" aria-hidden="true"></span></div>
       <div class="czoom"><button type="button" class="cz-b" id="czOut" aria-label="Afastar">−</button><input type="range" id="cz" min="0" max="1000" value="0" aria-label="Zoom"><button type="button" class="cz-b" id="czIn" aria-label="Aproximar">+</button><button type="button" class="cz-r" id="czReset">Centralizar</button></div>
       <p class="cnote">O quadro mostra exatamente como a foto vai aparecer no site.</p>
@@ -549,6 +555,7 @@ footer::before{background:linear-gradient(90deg,var(--green),var(--yellow),var(-
     </div>
     <div class="cprev" id="cprev" hidden><img id="cprevImg" alt=""><div><b id="cprevT">Foto principal pronta</b><button class="btn btn-ghost sm" id="cAgain" type="button">Ajustar enquadramento</button></div></div>
     <div class="f"><div><label for="fx">Fotos extras (várias, opcional)</label><input id="fx" type="file" accept="image/*" multiple></div><div><label>Fotos extras salvas</label><p id="fxInfo" style="margin:.3rem 0;color:var(--mut)">0 fotos extras</p><button class="btn btn-ghost sm" id="fxClear" type="button">Limpar fotos extras</button></div></div>
+    <div class="xl" id="fxList"></div>
     <p class="err" id="fErr"></p>
     <div class="row"><button class="btn btn-dark sm" id="save" type="button">Salvar</button><button class="btn btn-ghost sm" id="cancel" type="button" hidden>Cancelar edição</button></div>
     <hr>
@@ -677,8 +684,9 @@ let wt=0;addEventListener('hashchange',()=>{if(RM){route();return}const w=$('wip
 /* admin */
 let tab='motos',editing=null,pendingImg='',pendingX=[];
 const ov=$('ov');
-function updX(){$('fxInfo').textContent=pendingX.length+(pendingX.length===1?' foto extra':' fotos extras')}
-function clearForm(){CR.on=false;CR.img=null;CR.src='';$('crop').hidden=true;$('cprev').hidden=true;editing=null;pendingImg='';pendingX=[];updX();['fx','fm','fa','fk','fc','fp','fu','ff'].forEach(i=>$(i).value='');$('ft').textContent='Adicionar '+(tab==='motos'?'moto':'carro');$('cancel').hidden=true;$('fErr').textContent='';$('fcu').value='cc';$('fabs').checked=false;unitUi()}
+function updX(){$('fxInfo').textContent=pendingX.length+(pendingX.length===1?' foto extra':' fotos extras')+(pendingX.length?'. Toque em Ajustar para mudar o enquadramento.':'');
+  $('fxList').innerHTML=pendingX.map((u,i)=>`<div class="xi${CR.on&&CR.target===i?' on':''}"><img src="${esc(u)}" alt="Foto extra ${i+1}"><div><button type="button" class="btn btn-ghost sm" data-xa="${i}">Ajustar</button><button type="button" class="btn btn-r sm" data-xr="${i}" aria-label="Remover foto extra ${i+1}">Remover</button></div></div>`).join('')}
+function clearForm(){CR.on=false;CR.img=null;CR.src='';CR.target='main';$('crop').hidden=true;$('cprev').hidden=true;editing=null;pendingImg='';pendingX=[];updX();['fx','fm','fa','fk','fc','fp','fu','ff'].forEach(i=>$(i).value='');$('ft').textContent='Adicionar '+(tab==='motos'?'moto':'carro');$('cancel').hidden=true;$('fErr').textContent='';$('fcu').value='cc';$('fabs').checked=false;unitUi()}
 function setTab(t){tab=t;$('unitBox').hidden=t!=='motos';$('absBox').hidden=t!=='motos';document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('lc').textContent=K[t].lab;$('fc').type=K[t].num?'number':'text';$('fc').placeholder=K[t].ph;$('lt').textContent=K[t].lt;clearForm();list()}
 function lock(){$('login').hidden=false;$('panel').hidden=true;$('pw').value='';$('pe').value='';sess=null;$('pwErr').textContent='';tab='motos';clearForm()}
 function open(){lock();ov.classList.add('on');setTimeout(()=>$('pe').focus(),50)}
@@ -707,7 +715,7 @@ $('list').onclick=async e=>{
       if(m)[m.img].concat(m.fotos||[]).forEach(u=>{const i=u.indexOf('/object/public/fotos/');if(i>-1)fetch(SB+'/storage/v1/object/fotos/'+u.slice(i+21),{method:'DELETE',headers:H(t)}).catch(()=>{})});
       await loadAll()}
     catch(err){$('fErr').textContent=errMsg(err);bt.disabled=false;bt.textContent='Retirar';bt.dataset.c=''}}
-  if(ed){const m=S[tab].find(x=>x.id===ed);if(!m)return;editing=ed;pendingImg=m.img;CR.on=false;CR.img=null;CR.src='';$('crop').hidden=true;$('cprevImg').src=m.img;$('cprevT').textContent='Foto principal atual';$('cprev').hidden=false;pendingX=(m.fotos||[]).slice();updX();$('fm').value=m.modelo;$('fa').value=m.ano;$('fk').value=m.km;if(tab==='motos'){$('fc').value=String(m.cc).replace(/[^\d]/g,'');$('fcu').value=isW(m.cc)?'W':'cc';unitUi();$('fabs').checked=!!m.abs}else $('fc').value=m.cc;$('fp').value=m.preco;$('fu').value='';$('ft').textContent='Editando: '+m.modelo;$('cancel').hidden=false;$('fm').focus()}
+  if(ed){const m=S[tab].find(x=>x.id===ed);if(!m)return;editing=ed;pendingImg=m.img;CR.on=false;CR.img=null;CR.src='';CR.target='main';$('crop').hidden=true;$('cprevImg').src=m.img;$('cprevT').textContent='Foto principal atual';$('cprev').hidden=false;pendingX=(m.fotos||[]).slice();updX();$('fm').value=m.modelo;$('fa').value=m.ano;$('fk').value=m.km;if(tab==='motos'){$('fc').value=String(m.cc).replace(/[^\d]/g,'');$('fcu').value=isW(m.cc)?'W':'cc';unitUi();$('fabs').checked=!!m.abs}else $('fc').value=m.cc;$('fp').value=m.preco;$('fu').value='';$('ft').textContent='Editando: '+m.modelo;$('cancel').hidden=false;$('fm').focus()}
 };
 $('cancel').onclick=clearForm;
 $('fcu').onchange=unitUi;
@@ -718,7 +726,7 @@ function shrink(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image(
   cb(c.toDataURL('image/jpeg',.85))};im.src=r.result};r.readAsDataURL(f)}
 
 /* ajuste da foto principal (arrastar + zoom) */
-const CR={img:null,src:'',sc:1,ox:0,oy:0,min:1,max:4,cover:1,W:0,H:0,pts:new Map(),pinch:null,on:false};
+const CR={img:null,src:'',sc:1,ox:0,oy:0,min:1,max:4,cover:1,W:0,H:0,pts:new Map(),pinch:null,on:false,target:'main'};
 function crW(){const f=$('cframe');CR.W=f.clientWidth;CR.H=f.clientHeight}
 function crClamp(){const iw=CR.img.naturalWidth*CR.sc,ih=CR.img.naturalHeight*CR.sc;
   const cl=(v,size,box)=>size>=box?Math.min(0,Math.max(box-size,v)):Math.max(0,Math.min(box-size,v));
@@ -730,17 +738,20 @@ function crZoomTo(ns,cx,cy){ns=Math.min(CR.max,Math.max(CR.min,ns));if(cx==null)
 function crReset(){crW();const iw=CR.img.naturalWidth,ih=CR.img.naturalHeight;
   CR.cover=Math.max(CR.W/iw,CR.H/ih);CR.min=Math.min(CR.W/iw,CR.H/ih);CR.max=CR.cover*4;if(CR.max<=CR.min)CR.max=CR.min*4;
   CR.sc=CR.cover;CR.ox=(CR.W-iw*CR.sc)/2;CR.oy=(CR.H-ih*CR.sc)/2;crDraw()}
-function crOpen(src,cors){const im=new Image();if(cors)im.crossOrigin='anonymous';
-  im.onload=()=>{CR.img=im;CR.src=src;CR.on=true;$('cimg').src=src;$('crop').hidden=false;$('cprev').hidden=true;requestAnimationFrame(()=>{crReset();$('crop').scrollIntoView({block:'nearest',behavior:'smooth'})})};
+function crOpen(src,cors,target){const im=new Image();if(cors)im.crossOrigin='anonymous';target=target==null?'main':target;
+  im.onload=()=>{CR.img=im;CR.src=src;CR.on=true;CR.target=target;$('cropT').textContent=target==='main'?'Ajuste a foto principal':'Ajuste a foto extra '+(target+1);$('cOk').textContent=target==='main'?'Usar esta foto':'Usar esta foto extra';$('cimg').src=src;$('crop').hidden=false;$('cprev').hidden=true;updX();requestAnimationFrame(()=>{crReset();$('crop').scrollIntoView({block:'nearest',behavior:'smooth'})})};
   im.onerror=()=>{$('fErr').textContent='Não consegui abrir essa foto para ajustar. Envie a foto de novo pelo aparelho.'};im.src=src}
 function crExport(){crW();const OW=1200,OH=900,k=OW/CR.W,c=document.createElement('canvas');c.width=OW;c.height=OH;const x=c.getContext('2d');
   const iw=CR.img.naturalWidth*CR.sc*k,ih=CR.img.naturalHeight*CR.sc*k;
   x.fillStyle='#e3e6ea';x.fillRect(0,0,OW,OH);
   if(iw<OW-1||ih<OH-1){try{const s=Math.max(OW/CR.img.naturalWidth,OH/CR.img.naturalHeight);x.filter='blur(28px) brightness(.85)';x.drawImage(CR.img,(OW-CR.img.naturalWidth*s)/2-40,(OH-CR.img.naturalHeight*s)/2-40,CR.img.naturalWidth*s+80,CR.img.naturalHeight*s+80);x.filter='none'}catch(e){}}
   x.drawImage(CR.img,CR.ox*k,CR.oy*k,iw,ih);return c.toDataURL('image/jpeg',.86)}
-function crDone(){try{pendingImg=crExport()}catch(e){$('fErr').textContent='Não consegui ajustar esta foto salva. Para mudar o enquadramento, envie a foto de novo pelo aparelho.';return false}
-  CR.on=false;$('crop').hidden=true;$('cprevImg').src=pendingImg;$('cprevT').textContent='Foto principal pronta';$('cprev').hidden=false;$('fErr').textContent='';return true}
-function crClose(){CR.on=false;$('crop').hidden=true;if(pendingImg){$('cprevImg').src=pendingImg;$('cprev').hidden=false}}
+function crDone(){let out;try{out=crExport()}catch(e){$('fErr').textContent='Não consegui ajustar esta foto salva. Para mudar o enquadramento, envie a foto de novo pelo aparelho.';return false}
+  const tg=CR.target;CR.on=false;$('crop').hidden=true;$('fErr').textContent='';
+  if(tg==='main'){pendingImg=out;$('cprevT').textContent='Foto principal pronta'}else if(tg<pendingX.length)pendingX[tg]=out;
+  if(pendingImg){$('cprevImg').src=pendingImg;$('cprev').hidden=false}
+  CR.img=null;CR.src='';CR.target='main';updX();return true}
+function crClose(){CR.on=false;CR.img=null;CR.src='';CR.target='main';$('crop').hidden=true;if(pendingImg){$('cprevImg').src=pendingImg;$('cprev').hidden=false}updX()}
 (function(){const f=$('cframe');
   f.addEventListener('pointerdown',e=>{if(!CR.img)return;f.setPointerCapture(e.pointerId);CR.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});f.classList.add('drag');
     if(CR.pts.size===2){const [a,b]=[...CR.pts.values()];CR.pinch={d:Math.hypot(a.x-b.x,a.y-b.y),sc:CR.sc}}});
@@ -756,12 +767,15 @@ function crClose(){CR.on=false;$('crop').hidden=true;if(pendingImg){$('cprevImg'
   $('cz').addEventListener('input',e=>crZoomTo(CR.min*Math.pow(CR.max/CR.min,e.target.value/1000)));
   $('czIn').onclick=()=>crZoomTo(CR.sc*1.15);$('czOut').onclick=()=>crZoomTo(CR.sc/1.15);$('czReset').onclick=crReset;
   $('cOk').onclick=crDone;$('cCancel').onclick=crClose;
-  $('cAgain').onclick=()=>{if(CR.img&&CR.src){CR.on=true;$('crop').hidden=false;$('cprev').hidden=true;requestAnimationFrame(crDraw)}else if(pendingImg)crOpen(pendingImg,!pendingImg.startsWith('data:'))};
+  $('cAgain').onclick=()=>{if(pendingImg)crOpen(pendingImg,!pendingImg.startsWith('data:'),'main')};
+  $('fxList').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.xa!=null){const i=+b.dataset.xa,u=pendingX[i];if(u)crOpen(u,!u.startsWith('data:'),i)}
+    if(b.dataset.xr!=null){const i=+b.dataset.xr;if(CR.on&&CR.target!=='main'){crClose()}pendingX.splice(i,1);updX()}};
   addEventListener('resize',()=>{if(CR.on&&CR.img){const ow=CR.W;crW();if(ow&&ow!==CR.W){const k=CR.W/ow;CR.sc*=k;CR.min*=k;CR.max*=k;CR.cover*=k;CR.ox*=k;CR.oy*=k;crDraw()}}});
 })();
-$('ff').onchange=e=>{const f=e.target.files[0];if(!f)return;$('fErr').textContent='';$('fu').value='';const r=new FileReader();r.onload=()=>crOpen(r.result,false);r.readAsDataURL(f)};
+$('ff').onchange=e=>{const f=e.target.files[0];if(!f)return;$('fErr').textContent='';$('fu').value='';const r=new FileReader();r.onload=()=>crOpen(r.result,false,'main');r.readAsDataURL(f)};
 $('fx').onchange=e=>{[...e.target.files].forEach(f=>shrink(f,d=>{pendingX.push(d);updX()}))};
-$('fxClear').onclick=()=>{pendingX=[];$('fx').value='';updX()};
+$('fxClear').onclick=()=>{if(CR.on&&CR.target!=='main')crClose();pendingX=[];$('fx').value='';updX()};
 $('save').onclick=async()=>{
   const modelo=$('fm').value.trim(),ano=$('fa').value,km=$('fk').value,cc=$('fc').value.trim(),preco=$('fp').value;
   if(CR.on&&!crDone())return;
