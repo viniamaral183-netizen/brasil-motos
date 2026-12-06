@@ -390,13 +390,6 @@ footer::before{background:linear-gradient(90deg,var(--green),var(--yellow),var(-
 .glow{display:none;position:fixed;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,#5B9BFF38,#5B9BFF14 40%,transparent 70%);opacity:0;transition:opacity .4s;will-change:transform}
 .glow.on{opacity:1}
 @media(hover:hover) and (pointer:fine){.glow{display:block}}
-.card .stage{background:#e9ebef;aspect-ratio:16/10;transition:aspect-ratio .35s ease}
-.card .stage img.sbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(26px) brightness(.8) saturate(1.25);transform:scale(1.35)!important;opacity:0;transition:opacity .4s}
-.card .stage.pad img.sbg{opacity:1}
-.card .stage img.smain{position:relative;z-index:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s ease,transform .6s}
-.card .stage.rdy img.smain{opacity:1}
-.card:hover .stage img.smain{transform:scale(1.03)}
-.card .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 0 1px #11141810}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head>
 <body>
@@ -598,12 +591,8 @@ const SI={cal:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="1
  cc:'<svg viewBox="0 0 24 24"><path d="M4 10h2.5l2-2.5H14V10h2.5l2 2.5H21v4.5h-2.5L17 19H9l-2-2H4z"/><path d="M10.5 7.5V5h3"/></svg>',
  w:'<svg viewBox="0 0 24 24"><path d="M13 2.5L5.5 13h5.5l-1 8.5L18.5 11H13z"/></svg>'};
 const uval=(t,m)=>{const v=String(K[t].fmt(m.cc)),r=t==='motos'&&v.match(/^([\d.,]+)\s*([a-zA-Z]+)$/);return r?esc(r[1])+'<small>'+esc(r[2])+'</small>':esc(v)};
-function fitStage(im){const st=im.closest('.stage');if(!st)return;st.classList.add('rdy');
-  const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)return;
-  const r=Math.min(16/9,Math.max(4/3,w/h));st.style.aspectRatio=r.toFixed(4);
-  if(Math.abs(w/h-r)>0.02)st.classList.add('pad');else st.classList.remove('pad')}
 function card(t,m){return `<article class="card rv" data-t="${t}" data-id="${esc(m.id)}" tabindex="0" role="button" aria-label="Ver detalhes de ${esc(m.modelo)}">
-  <div class="stage">${m.abs?'<span class="absb">'+SHI+'ABS</span>':''}<img class="sbg" src="${esc(m.img)}" alt="" aria-hidden="true" loading="lazy"><img class="smain" src="${esc(m.img)}" alt="${esc(m.modelo)}" loading="lazy" onload="fitStage(this)" onerror="this.closest('.stage').classList.add('rdy')"></div>
+  <div class="stage">${m.abs?'<span class="absb">'+SHI+'ABS</span>':''}<img src="${esc(m.img)}" alt="${esc(m.modelo)}" loading="lazy"></div>
   <div class="cb"><h3>${esc(m.modelo)}</h3>${m.abs?'<span class="abst">'+SHI+'Freio ABS</span>':''}
   <dl class="specs"><div><dt><span class="si">${SI.cal}</span>Ano</dt><dd>${esc(m.ano)}</dd></div><div><dt><span class="si">${SI.km}</span>KM</dt><dd>${nf(m.km)}<small>km</small></dd></div><div><dt><span class="si">${t==='motos'&&isW(m.cc)?SI.w:SI.cc}</span>${specLabel(t,m)}</dt><dd>${uval(t,m)}</dd></div></dl>
   <div class="prow"><span class="price">${brl(m.preco)}</span><span class="link">Ver detalhes &rarr;</span></div>
