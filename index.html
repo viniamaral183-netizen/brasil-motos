@@ -419,6 +419,66 @@ footer::before{background:linear-gradient(90deg,var(--green),var(--yellow),var(-
 .cprev{display:flex;align-items:center;gap:1rem;margin:.2rem 0 1rem;padding:.7rem;border:1px solid var(--line);border-radius:14px;background:#fff}
 .cprev img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;flex:none}
 .cprev div{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem}.cprev b{font-weight:600;font-size:.92rem}
+
+/* ===== v5: catálogo minimalista ===== */
+.grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.75rem 1.4rem}
+.card{padding:10px;border:1px solid #e4e7eb;border-radius:22px;background:#fff;box-shadow:0 1px 2px #1114180a;transform-style:flat;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.js .card.rv.vis{transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.card::after{display:block;height:4px}
+.card:focus-visible::after{transform:scaleX(1)}
+.card:hover{transform:translateY(-3px);border-color:#d9dde3;box-shadow:0 22px 44px -18px #11141833}
+.stage{border-radius:15px;background:#eef0f3}
+.stage img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover .stage img{transform:scale(1.035)}
+.absb{top:10px;left:10px;gap:.3rem;padding:.38rem .62rem .38rem .48rem;font:600 .74rem/1 Outfit,sans-serif;letter-spacing:.04em;box-shadow:0 4px 14px #00277626}
+.absb svg{width:14px;height:14px}
+.absb::after{display:none}
+.cb{padding:1.05rem .55rem .45rem;gap:0}
+.cb h3{font:500 1.12rem/1.3 Outfit,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);margin:0 0 .9rem;overflow-wrap:anywhere}
+.specs{display:flex;margin:0;padding:.85rem 0 0;border:0;border-top:1px solid #edf0f3;border-radius:0;background:none;overflow:visible}
+.specs div{flex:1 1 0;gap:.2rem;padding:0 .75rem}
+.specs div:first-child{padding-left:0}
+.specs div+div::before{top:8%;bottom:8%;background:#e7eaee}
+.specs dt{display:block;font:400 .78rem/1.2 Outfit,sans-serif;letter-spacing:0;text-transform:none;color:var(--mut)}
+.specs dd{font:500 1rem/1.25 'Montserrat Preco',Outfit,sans-serif;color:var(--ink)}
+.specs dd small{font:400 .74rem Outfit,sans-serif;margin-left:.15rem}
+.prow{margin-top:1.15rem;padding-top:0;align-items:center}
+.card .price{display:flex;align-items:baseline;gap:.3rem;font-size:1.85rem;letter-spacing:-.015em;color:var(--ink)}
+.card .price small{font:500 .82rem Outfit,sans-serif;letter-spacing:0;color:var(--mut)}
+.card .price.ask{font:500 1.15rem Outfit,sans-serif;color:var(--mut)}
+.go{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #e1e4e9;color:var(--ink);transition:background .3s,color .3s,border-color .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.go svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .go{background:var(--ink);border-color:var(--ink);color:#fff;transform:rotate(45deg)}
+.cwa{min-height:46px;margin-top:1rem;border-radius:999px;font-size:.92rem}
+.more{grid-column:1/-1;justify-self:center;margin-top:.4rem;border-radius:999px;border:1px solid var(--ink);padding:.75rem 1.5rem;min-height:46px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);font:500 .92rem Outfit,sans-serif;transition:background .25s,color .25s}
+.more:hover{background:var(--ink);color:#fff}
+.empty{border:1px solid #e4e7eb;border-style:solid;background:#fff;border-radius:22px;padding:2.6rem 1.2rem}
+/* barra de busca do catálogo */
+.tool{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:-.4rem 0 1.8rem}
+.srch{position:relative;flex:1 1 260px;max-width:420px;margin:0}
+.srch svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.srch input{height:46px;padding:0 1rem 0 2.7rem;border-radius:999px;background:#fff;border:1px solid #e1e4e9;font-size:.95rem}
+.tool select{width:auto;height:46px;padding:0 2.4rem 0 1.1rem;border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a717c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right .9rem center/16px no-repeat;border:1px solid #e1e4e9;font-size:.92rem;appearance:none;-webkit-appearance:none;cursor:pointer}
+.srch input:focus,.tool select:focus{border-color:var(--ink)}
+.tool .fchip{height:46px;padding:0 1.1rem}
+.sec-h p{font-size:.92rem}
+@media(max-width:600px){.grid{gap:1.25rem}.tool{gap:.55rem}.srch{flex-basis:100%;max-width:none}.tool select{flex:1}.card .price{font-size:1.7rem}}
+
+/* selos ABS + Destaque */
+.bdg{position:absolute;top:10px;left:10px;z-index:1;display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;pointer-events:none}
+.bdg .absb{position:relative;top:auto;left:auto}
+.dstb{display:inline-flex;align-items:center;gap:.25rem;padding:.3rem .5rem .3rem .4rem;border-radius:999px;background:#111418e6;color:#fff;font:500 .66rem/1 Outfit,sans-serif;letter-spacing:.02em;box-shadow:0 4px 12px #11141826;animation:absPop .6s .6s cubic-bezier(.3,1.6,.5,1) backwards}
+.dstb svg{width:11px;height:11px;fill:var(--yellow);stroke:none}
+/* chaves do painel */
+.flags{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 .8rem}
+.sw{display:flex;align-items:center;gap:.75rem;flex:1 1 230px;padding:.7rem .9rem;border:1px solid var(--line);border-radius:14px;background:var(--soft);cursor:pointer;margin:0;color:var(--ink);font-size:.95rem}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{position:relative;flex:none;width:44px;height:26px;border-radius:999px;background:#cfd4db;transition:background .25s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.sw input:checked+i{background:var(--green)}
+.sw input:checked+i::after{transform:translateX(18px)}
+.sw input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
+.sw span{display:flex;flex-direction:column;line-height:1.25}.sw small{color:var(--mut);font-size:.78rem}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head>
 <body>
@@ -478,12 +538,14 @@ footer::before{background:linear-gradient(90deg,var(--green),var(--yellow),var(-
 </div>
 
 <div class="page" id="p-motos"><section class="pg"><div class="wrap in">
-  <div class="sec-h rv"><h2 class="vit">Motos disponíveis</h2><div class="sec-r"><p id="cnt"></p><button class="fchip" id="absF" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Só com ABS</button></div></div>
+  <div class="sec-h rv"><h2 class="vit">Motos disponíveis</h2><p id="cnt"></p></div>
+  <div class="tool"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input type="search" id="qM" placeholder="Buscar pelo modelo" aria-label="Buscar moto pelo modelo"></label><select id="sM" aria-label="Ordenar motos"><option value="new">Mais recentes</option><option value="pmin">Menor preço</option><option value="pmax">Maior preço</option><option value="km">Menor quilometragem</option></select><button class="fchip" id="absF" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Só com ABS</button></div>
   <div class="grid" id="grid"></div>
 </div></section></div>
 
 <div class="page" id="p-carros"><section class="pg"><div class="wrap in">
   <div class="sec-h rv"><h2 class="vit">Carros disponíveis</h2><p id="cntC"></p></div>
+  <div class="tool"><label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input type="search" id="qC" placeholder="Buscar pelo modelo" aria-label="Buscar carro pelo modelo"></label><select id="sC" aria-label="Ordenar carros"><option value="new">Mais recentes</option><option value="pmin">Menor preço</option><option value="pmax">Maior preço</option><option value="km">Menor quilometragem</option></select></div>
   <div class="grid" id="gridC"></div>
 </div></section></div>
 
@@ -537,10 +599,13 @@ footer::before{background:linear-gradient(90deg,var(--green),var(--yellow),var(-
       <div><label for="fm">Modelo</label><input id="fm" placeholder="Ex.: Yamaha MT-03"></div>
       <div><label for="fa">Ano</label><input id="fa" type="number" placeholder="2024"></div>
       <div><label for="fk">KM</label><input id="fk" type="number" placeholder="15000"></div>
-      <div id="absBox"><label class="chk" for="fabs"><input type="checkbox" id="fabs"> Moto com freio ABS</label></div>
       <div id="unitBox"><label for="fcu">Medida do motor</label><select id="fcu"><option value="cc">Cilindrada (cc)</option><option value="W">Potência (watts), moto elétrica</option></select></div>
       <div><label for="fc" id="lc">Cilindrada (cc)</label><input id="fc"></div>
       <div><label for="fp">Preço (R$)</label><input id="fp" type="number" placeholder="25000"></div>
+    </div>
+    <div class="flags">
+      <label class="sw" for="fabs"><input type="checkbox" id="fabs"><i aria-hidden="true"></i><span>Freio ABS<small>Mostra o selo ABS na foto</small></span></label>
+      <label class="sw" for="fdest"><input type="checkbox" id="fdest"><i aria-hidden="true"></i><span>Destaque<small>Aparece primeiro na página inicial</small></span></label>
     </div>
     <div class="f">
       <div><label for="ff">Foto principal: enviar do aparelho</label><input id="ff" type="file" accept="image/*"></div>
@@ -600,7 +665,7 @@ function errMsg(e){if(e.status===401||e.status===403)return 'Sem permissão ou s
 async function tok(){if(!sess)throw Object.assign(new Error('Entre novamente.'),{status:401});
   if(Date.now()>sess.exp-30000){const j=await sb('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:H(0,{'Content-Type':'application/json'}),body:JSON.stringify({refresh_token:sess.rt})});sess={t:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000}}
   return sess.t}
-const fromRow=r=>({id:r.id,modelo:r.modelo,ano:r.ano,km:r.km,cc:String(r.motor).split('|')[0],abs:String(r.motor).split('|')[1]==='ABS',preco:Number(r.preco)||0,img:(r.fotos||[])[0]||'',fotos:(r.fotos||[]).slice(1)});
+const fromRow=r=>({id:r.id,modelo:r.modelo,ano:r.ano,km:r.km,cc:String(r.motor).split('|')[0],abs:String(r.motor).split('|').slice(1).includes('ABS'),dest:String(r.motor).split('|').slice(1).includes('DEST'),preco:Number(r.preco)||0,img:(r.fotos||[])[0]||'',fotos:(r.fotos||[]).slice(1)});
 function heroPic(){}
 async function loadAll(){
   try{const rows=await sb('/rest/v1/veiculos?select=*&order=criado_em.desc',{headers:H()});
@@ -630,18 +695,34 @@ const SI={cal:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="1
  cc:'<svg viewBox="0 0 24 24"><path d="M4 10h2.5l2-2.5H14V10h2.5l2 2.5H21v4.5h-2.5L17 19H9l-2-2H4z"/><path d="M10.5 7.5V5h3"/></svg>',
  w:'<svg viewBox="0 0 24 24"><path d="M13 2.5L5.5 13h5.5l-1 8.5L18.5 11H13z"/></svg>'};
 const uval=(t,m)=>{const v=String(K[t].fmt(m.cc)),r=t==='motos'&&v.match(/^([\d.,]+)\s*([a-zA-Z]+)$/);return r?esc(r[1])+'<small>'+esc(r[2])+'</small>':esc(v)};
+const pr=n=>Number(n)>0?'<span class="price"><small>R$</small>'+nf(n)+'</span>':'<span class="price ask">Preço sob consulta</span>';
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
+const GO='<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>';
 function card(t,m){return `<article class="card rv" data-t="${t}" data-id="${esc(m.id)}" tabindex="0" role="button" aria-label="Ver detalhes de ${esc(m.modelo)}">
-  <div class="stage">${m.abs?'<span class="absb">'+SHI+'ABS</span>':''}<img src="${esc(m.img)}" alt="${esc(m.modelo)}" loading="lazy"></div>
-  <div class="cb"><h3>${esc(m.modelo)}</h3>${m.abs?'<span class="abst">'+SHI+'Freio ABS</span>':''}
-  <dl class="specs"><div><dt><span class="si">${SI.cal}</span>Ano</dt><dd>${esc(m.ano)}</dd></div><div><dt><span class="si">${SI.km}</span>KM</dt><dd>${nf(m.km)}<small>km</small></dd></div><div><dt><span class="si">${t==='motos'&&isW(m.cc)?SI.w:SI.cc}</span>${specLabel(t,m)}</dt><dd>${uval(t,m)}</dd></div></dl>
-  <div class="prow"><span class="price">${brl(m.preco)}</span><span class="link">Ver detalhes &rarr;</span></div>
+  <div class="stage">${m.abs||m.dest?'<div class="bdg">'+(m.abs?'<span class="absb">'+SHI+'ABS</span>':'')+(m.dest?'<span class="dstb">'+STAR+'Destaque</span>':'')+'</div>':''}<img src="${esc(m.img)}" alt="${esc(m.modelo)}" loading="lazy"></div>
+  <div class="cb"><h3>${esc(m.modelo)}</h3>
+  <dl class="specs"><div><dt>Ano</dt><dd>${esc(m.ano)}</dd></div><div><dt>KM</dt><dd>${nf(m.km)}</dd></div><div><dt>${specLabel(t,m)}</dt><dd>${uval(t,m)}</dd></div></dl>
+  <div class="prow">${pr(m.preco)}${GO}</div>
   <a class="btn btn-wa cwa" target="_blank" rel="noopener" href="${waLink(msg(t,m))}">${WAI}${K[t].btn}</a></div></article>`}
-function render(t){const k=K[t],all=S[t],nA=all.filter(m=>m.abs).length;
-  const a=t==='motos'&&absOnly?all.filter(m=>m.abs):all;
+const Q={motos:{q:'',s:'new'},carros:{q:'',s:'new'}};
+const norm=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const HOME_MAX=6;
+function pick(t){const st=Q[t],q=norm(st.q);let a=S[t].filter(m=>(!(t==='motos'&&absOnly)||m.abs)&&(!q||norm(m.modelo).includes(q)));
+  const P=m=>Number(m.preco)>0?Number(m.preco):null;
+  if(st.s==='pmin')a=a.slice().sort((x,y)=>(P(x)??1e15)-(P(y)??1e15));
+  else if(st.s==='pmax')a=a.slice().sort((x,y)=>(P(y)??-1)-(P(x)??-1));
+  else if(st.s==='km')a=a.slice().sort((x,y)=>Number(x.km)-Number(y.km));
+  return a}
+function render(t,quiet){const k=K[t],all=S[t],nA=all.filter(m=>m.abs).length;
+  const a=pick(t),filt=!!(Q[t].q.trim()||(t==='motos'&&absOnly));
   const wa=`<br><a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink('Olá, Brasil Motos! Gostaria de saber as novidades do estoque.')}">Chamar no WhatsApp</a>`;
-  const out=(arr,f)=>state==='loading'?'<div class="empty">Carregando estoque...</div>':state==='err'?'<div class="empty">Não foi possível carregar o estoque agora.'+wa+'</div>':arr.length?arr.map(m=>card(t,m)).join(''):`<div class="empty">${f?'Nenhuma moto com ABS no momento.':k.empty}${wa}</div>`;
-  $(k.cnt).textContent=all.length?all.length+(t==='motos'?(all.length>1?' motos':' moto'):(all.length>1?' carros':' carro'))+' na loja'+(t==='motos'&&nA?' · '+nA+' com ABS':''):'';
-  $(k.grid).innerHTML=out(a,t==='motos'&&absOnly);$(k.grid+'H').innerHTML=out(all,0);
+  const nome=n=>t==='motos'?(n>1?n+' motos':n+' moto'):(n>1?n+' carros':n+' carro');
+  const out=(arr,f)=>state==='loading'?'<div class="empty">Carregando estoque...</div>':state==='err'?'<div class="empty">Não foi possível carregar o estoque agora.'+wa+'</div>':arr.length?arr.map(m=>card(t,m)).join(''):f?`<div class="empty">Nenhum${t==='motos'?'a moto':' carro'} encontrad${t==='motos'?'a':'o'} com esses filtros.<br><button class="btn btn-ghost" type="button" data-clear="${t}">Limpar filtros</button></div>`:`<div class="empty">${k.empty}${wa}</div>`;
+  $(k.cnt).textContent=all.length?(filt&&state==='ok'?a.length+' de '+nome(all.length):nome(all.length)+' na loja'+(t==='motos'&&nA?', '+nA+' com ABS':'')):'';
+  $(k.grid).innerHTML=out(a,filt);
+  const home=all.filter(m=>m.dest).concat(all.filter(m=>!m.dest));
+  $(k.grid+'H').innerHTML=out(home.slice(0,HOME_MAX),0)+(state==='ok'&&all.length>HOME_MAX?`<a class="more" href="#${t}">Ver as ${nome(all.length)}</a>`:'');
+  if(quiet)$(k.grid).querySelectorAll('.rv').forEach(e=>e.classList.add('vis'));
   if(t==='motos'){$('absF').hidden=!nA;if(!nA&&absOnly){absOnly=false;$('absF').setAttribute('aria-pressed','false')}}
   watch()}
 /* animação ao rolar */
@@ -649,7 +730,9 @@ document.documentElement.classList.add('js');
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
 function watch(){document.querySelectorAll('.rv:not(.vis)').forEach(el=>{if(!io){el.classList.add('vis');return}
   const p=el.parentElement,sib=p?[...p.children].filter(c=>c.classList.contains('rv')):[];el.style.setProperty('--d',(Math.max(0,sib.indexOf(el))%4)*0.09+'s');io.observe(el)})}
-$('absF').onclick=()=>{absOnly=!absOnly;$('absF').setAttribute('aria-pressed',String(absOnly));render('motos')};
+$('absF').onclick=()=>{absOnly=!absOnly;$('absF').setAttribute('aria-pressed',String(absOnly));render('motos',1)};
+[['motos','qM','sM'],['carros','qC','sC']].forEach(([t,qi,si])=>{$(qi).addEventListener('input',e=>{Q[t].q=e.target.value;render(t,1)});$(si).onchange=e=>{Q[t].s=e.target.value;render(t,1)}});
+function clearF(t){Q[t].q='';$(t==='motos'?'qM':'qC').value='';if(t==='motos'){absOnly=false;$('absF').setAttribute('aria-pressed','false')}render(t,1)}
 /* logo do topo inclina com o mouse */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
   const ha=$('heroArt');
@@ -686,8 +769,8 @@ let tab='motos',editing=null,pendingImg='',pendingX=[];
 const ov=$('ov');
 function updX(){$('fxInfo').textContent=pendingX.length+(pendingX.length===1?' foto extra':' fotos extras')+(pendingX.length?'. Toque em Ajustar para mudar o enquadramento.':'');
   $('fxList').innerHTML=pendingX.map((u,i)=>`<div class="xi${CR.on&&CR.target===i?' on':''}"><img src="${esc(u)}" alt="Foto extra ${i+1}"><div><button type="button" class="btn btn-ghost sm" data-xa="${i}">Ajustar</button><button type="button" class="btn btn-r sm" data-xr="${i}" aria-label="Remover foto extra ${i+1}">Remover</button></div></div>`).join('')}
-function clearForm(){CR.on=false;CR.img=null;CR.src='';CR.target='main';$('crop').hidden=true;$('cprev').hidden=true;editing=null;pendingImg='';pendingX=[];updX();['fx','fm','fa','fk','fc','fp','fu','ff'].forEach(i=>$(i).value='');$('ft').textContent='Adicionar '+(tab==='motos'?'moto':'carro');$('cancel').hidden=true;$('fErr').textContent='';$('fcu').value='cc';$('fabs').checked=false;unitUi()}
-function setTab(t){tab=t;$('unitBox').hidden=t!=='motos';$('absBox').hidden=t!=='motos';document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('lc').textContent=K[t].lab;$('fc').type=K[t].num?'number':'text';$('fc').placeholder=K[t].ph;$('lt').textContent=K[t].lt;clearForm();list()}
+function clearForm(){CR.on=false;CR.img=null;CR.src='';CR.target='main';$('crop').hidden=true;$('cprev').hidden=true;editing=null;pendingImg='';pendingX=[];updX();['fx','fm','fa','fk','fc','fp','fu','ff'].forEach(i=>$(i).value='');$('ft').textContent='Adicionar '+(tab==='motos'?'moto':'carro');$('cancel').hidden=true;$('fErr').textContent='';$('fcu').value='cc';$('fabs').checked=false;$('fdest').checked=false;unitUi()}
+function setTab(t){tab=t;$('unitBox').hidden=t!=='motos';document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('lc').textContent=K[t].lab;$('fc').type=K[t].num?'number':'text';$('fc').placeholder=K[t].ph;$('lt').textContent=K[t].lt;clearForm();list()}
 function lock(){$('login').hidden=false;$('panel').hidden=true;$('pw').value='';$('pe').value='';sess=null;$('pwErr').textContent='';tab='motos';clearForm()}
 function open(){lock();ov.classList.add('on');setTimeout(()=>$('pe').focus(),50)}
 function closeM(){ov.classList.remove('on');lock()}
@@ -704,7 +787,7 @@ async function login(){const em=$('pe').value.trim(),pw=$('pw').value;
 $('enter').onclick=login;['pe','pw'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')login()}));
 $('tabs').onclick=e=>{const b=e.target.closest('.tb');if(b)setTab(b.dataset.t)};
 function list(){const a=S[tab];
-  $('list').innerHTML=a.length?a.map(m=>`<div class="li"><img src="${esc(m.img)}" alt=""><div><b>${esc(m.modelo)}</b><span>${esc(m.ano)} | ${nf(m.km)} km | ${esc(K[tab].fmt(m.cc))}${m.abs?' | ABS':''} | ${brl(m.preco)}</span></div>
+  $('list').innerHTML=a.length?a.map(m=>`<div class="li"><img src="${esc(m.img)}" alt=""><div><b>${esc(m.modelo)}</b><span>${esc(m.ano)} | ${nf(m.km)} km | ${esc(K[tab].fmt(m.cc))}${m.abs?' | ABS':''}${m.dest?' | Destaque':''} | ${brl(m.preco)}</span></div>
   <button class="btn btn-ghost sm" data-e="${esc(m.id)}" type="button">Editar</button><button class="btn btn-r sm" data-d="${esc(m.id)}" type="button">Retirar</button></div>`).join(''):'<p style="color:var(--mut)">Nada cadastrado aqui. Adicione acima.</p>'}
 $('list').onclick=async e=>{
   const bt=e.target.closest('button');if(!bt)return;const d=bt.dataset.d,ed=bt.dataset.e;
@@ -715,7 +798,7 @@ $('list').onclick=async e=>{
       if(m)[m.img].concat(m.fotos||[]).forEach(u=>{const i=u.indexOf('/object/public/fotos/');if(i>-1)fetch(SB+'/storage/v1/object/fotos/'+u.slice(i+21),{method:'DELETE',headers:H(t)}).catch(()=>{})});
       await loadAll()}
     catch(err){$('fErr').textContent=errMsg(err);bt.disabled=false;bt.textContent='Retirar';bt.dataset.c=''}}
-  if(ed){const m=S[tab].find(x=>x.id===ed);if(!m)return;editing=ed;pendingImg=m.img;CR.on=false;CR.img=null;CR.src='';CR.target='main';$('crop').hidden=true;$('cprevImg').src=m.img;$('cprevT').textContent='Foto principal atual';$('cprev').hidden=false;pendingX=(m.fotos||[]).slice();updX();$('fm').value=m.modelo;$('fa').value=m.ano;$('fk').value=m.km;if(tab==='motos'){$('fc').value=String(m.cc).replace(/[^\d]/g,'');$('fcu').value=isW(m.cc)?'W':'cc';unitUi();$('fabs').checked=!!m.abs}else $('fc').value=m.cc;$('fp').value=m.preco;$('fu').value='';$('ft').textContent='Editando: '+m.modelo;$('cancel').hidden=false;$('fm').focus()}
+  if(ed){const m=S[tab].find(x=>x.id===ed);if(!m)return;editing=ed;pendingImg=m.img;CR.on=false;CR.img=null;CR.src='';CR.target='main';$('crop').hidden=true;$('cprevImg').src=m.img;$('cprevT').textContent='Foto principal atual';$('cprev').hidden=false;pendingX=(m.fotos||[]).slice();updX();$('fm').value=m.modelo;$('fa').value=m.ano;$('fk').value=m.km;if(tab==='motos'){$('fc').value=String(m.cc).replace(/[^\d]/g,'');$('fcu').value=isW(m.cc)?'W':'cc';unitUi()}else $('fc').value=m.cc;$('fabs').checked=!!m.abs;$('fdest').checked=!!m.dest;$('fp').value=m.preco;$('fu').value='';$('ft').textContent='Editando: '+m.modelo;$('cancel').hidden=false;$('fm').focus()}
 };
 $('cancel').onclick=clearForm;
 $('fcu').onchange=unitUi;
@@ -784,7 +867,7 @@ $('save').onclick=async()=>{
   const b=$('save');b.disabled=true;b.textContent='Salvando...';$('fErr').textContent='';
   try{const tipo=tab==='motos'?'moto':'carro',main=await up(img,tipo),ex=[];
     for(const x of pendingX)ex.push(await up(x,tipo));
-    const row={tipo,modelo,ano:+ano,km:+km,motor:(tab==='motos'?cc+' '+$('fcu').value:String(cc))+(tab==='motos'&&$('fabs').checked?'|ABS':''),preco:+preco||0,fotos:[main].concat(ex)},t=await tok(),h=H(t,{'Content-Type':'application/json'});
+    const row={tipo,modelo,ano:+ano,km:+km,motor:(tab==='motos'?cc+' '+$('fcu').value:String(cc).replace(/\|/g,'/'))+($('fabs').checked?'|ABS':'')+($('fdest').checked?'|DEST':''),preco:+preco||0,fotos:[main].concat(ex)},t=await tok(),h=H(t,{'Content-Type':'application/json'});
     if(editing)await sb('/rest/v1/veiculos?id=eq.'+encodeURIComponent(editing),{method:'PATCH',headers:h,body:JSON.stringify(row)});
     else await sb('/rest/v1/veiculos',{method:'POST',headers:h,body:JSON.stringify(row)});
     clearForm();await loadAll()}
@@ -800,7 +883,7 @@ function openD(t,id){const m=S[t].find(x=>x.id===id);if(!m)return;gal=[m.img].co
   $('dabs').innerHTML=m.abs?'<div class="dabs">'+SHI+'<div><b>Freio ABS</b><span>Mais segurança e controle na frenagem.</span></div></div>':'';
   $('dwa').href=waLink(msg(t,m));$('dwa').innerHTML=WAI+'Falar no WhatsApp';showG(0);$('dov').classList.add('on')}
 function closeD(){$('dov').classList.remove('on')}
-const opener=e=>{if(e.target.closest('a'))return;const c=e.target.closest('[data-id]');if(c)openD(c.dataset.t,c.dataset.id)};
+const opener=e=>{const cl=e.target.closest('[data-clear]');if(cl){clearF(cl.dataset.clear);return}if(e.target.closest('a'))return;const c=e.target.closest('[data-id]');if(c)openD(c.dataset.t,c.dataset.id)};
 ['grid','gridC','gridH','gridCH'].forEach(i=>{$(i).onclick=opener;$(i).onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.id){e.preventDefault();openD(e.target.dataset.t,e.target.dataset.id)}}});
 $('gth').onclick=e=>{const b=e.target.closest('button');if(b)showG(+b.dataset.k)};
 $('gp').onclick=()=>showG(gi-1);$('gn').onclick=()=>showG(gi+1);$('dclose').onclick=closeD;
@@ -818,9 +901,6 @@ fill();render('motos');render('carros');route();watch();loadAll();
   document.addEventListener('pointermove',e=>{gx=e.clientX;gy=e.clientY;if(!graf)graf=requestAnimationFrame(()=>{graf=0;gl.style.transform='translate('+gx+'px,'+gy+'px)';gl.classList.add('on')})});
   document.documentElement.addEventListener('mouseleave',()=>gl.classList.remove('on'));
   document.querySelectorAll('.cta .btn,.hero .link').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
-  const mn=document.querySelector('main');
-  mn.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${-y*6}deg) rotateY(${x*8}deg) translateY(-5px)`});
-  mn.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
 })();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('ov').classList.contains('on'))loadAll()});
 
