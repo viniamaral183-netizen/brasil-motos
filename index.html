@@ -746,7 +746,12 @@ function blurBands(im){const iw=im.naturalWidth,ih=im.naturalHeight;if(!iw||!ih)
     for(let a=0;a<N;a++){tmp.length=0;for(let k=0;k<NS;k++){let t=0;for(let b=k*sh;b<(k+1)*sh;b++)t+=vert?gr(b,a):gr(a,b);tmp.push(t/sh)}tmp.sort((p,q)=>p-q);e[a]=(tmp[2]+tmp[3])/2}e[N]=e[N-1];return e};
   const bands=(e,lim)=>{const N=e.length,sm=a=>(e[Math.max(0,a-1)]+e[a]+e[Math.min(N-1,a+1)])/3;
     const mid=[];for(let a=Math.round(N*.38);a<Math.round(N*.62);a++)mid.push(sm(a));mid.sort((p,q)=>p-q);const ce=mid[mid.length>>1];if(ce<3)return null;
-    const t=ce*.38;let A=2,B=2;while(A<N*lim&&sm(A)<t)A++;while(B<N*lim&&sm(N-1-B)<t)B++;if(A<=2)A=0;if(B<=2)B=0;
+    const t=ce*.38,med=(a,dir)=>{const v=[];for(let k=0;k<10;k++){const q=a+k*dir;if(q>=0&&q<N)v.push(e[q])}v.sort((p,q)=>p-q);return v[Math.floor(v.length*.3)]||0};
+    /* a faixa termina onde a nitidez sobe e continua alta (ignora riscos finos dentro do borrado) */
+    const run=(dir,start)=>{let a=2;while(a<N*lim){const q=start+a*dir;if(sm(q)>=t&&med(q,dir)>=t)break;a++}
+      /* volta até a linha forte mais próxima: é onde a foto nítida começa de verdade */
+      for(let k=Math.min(a+2,Math.floor(N*lim));k>=2;k--){const q=start+k*dir;if(q>=0&&q<N&&e[q]>=t*3)return k;if(sm(q)<t*.5&&k<a-3)break}return a};
+    let A=run(1,0),B=run(-1,N-1);if(A<=2)A=0;if(B<=2)B=0;
     const step=a=>a>0&&a<N-2&&sm(a)>ce*.45;
     const both=A>=N*.03&&B>=N*.03,one=Math.max(A,B)>=N*.12&&((A&&step(A+2))||(B&&step(N-3-B)));
     return both||one?[A,B]:null};
@@ -754,9 +759,9 @@ function blurBands(im){const iw=im.naturalWidth,ih=im.naturalHeight;if(!iw||!ih)
   const f=document.createElement('canvas');f.width=iw;f.height=ih;const fx=f.getContext('2d',{willReadFrequently:true});fx.drawImage(im,0,0);const D=fx.getImageData(0,0,iw,ih).data;
   const sc=iw/W,sv=ih/Hh;
   /* acha a linha exata onde a foto nítida começa */
-  const edgeX=x0=>{const a=Math.max(1,Math.round(x0-sc*2)),b=Math.min(iw-2,Math.round(x0+sc*2));let best=Math.round(x0),bv=-1;
+  const edgeX=x0=>{const a=Math.max(1,Math.round(x0-sc*3)),b=Math.min(iw-2,Math.round(x0+sc*3));let best=Math.round(x0),bv=-1;
     for(let X=a;X<=b;X++){let t=0;for(let Y=0;Y<ih;Y+=3){const o=(Y*iw+X)*4,q=o-4;t+=Math.abs(D[o]-D[q])+Math.abs(D[o+1]-D[q+1])+Math.abs(D[o+2]-D[q+2])}if(t>bv){bv=t;best=X}}return best};
-  const edgeY=y0=>{const a=Math.max(1,Math.round(y0-sv*2)),b=Math.min(ih-2,Math.round(y0+sv*2));let best=Math.round(y0),bv=-1;
+  const edgeY=y0=>{const a=Math.max(1,Math.round(y0-sv*3)),b=Math.min(ih-2,Math.round(y0+sv*3));let best=Math.round(y0),bv=-1;
     for(let Y=a;Y<=b;Y++){let t=0;for(let X=0;X<iw;X+=3){const o=(Y*iw+X)*4,q=o-iw*4;t+=Math.abs(D[o]-D[q])+Math.abs(D[o+1]-D[q+1])+Math.abs(D[o+2]-D[q+2])}if(t>bv){bv=t;best=Y}}return best};
   return {l:h&&h[0]?edgeX(h[0]*sc):0,r:h&&h[1]?iw-edgeX((W-h[1])*sc):0,t:v&&v[0]?edgeY(v[0]*sv):0,b:v&&v[1]?ih-edgeY((Hh-v[1])*sv):0}}
 function fixFrom(im,u){if(FIXED.has(u))return FIXED.get(u);if(FIXP.has(u)&&FIXP.get(u)===null)return null;let out=null;
