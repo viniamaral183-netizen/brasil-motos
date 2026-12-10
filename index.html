@@ -737,22 +737,31 @@ const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
 /* fotos antigas: acha as laterais borradas e pinta de branco */
 const SIDE='#eef0f3',FIXED=new Map(),FIXP=new Map();
-function blurBands(im){const iw=im.naturalWidth,ih=im.naturalHeight;if(!iw||!ih||ih>iw*1.05)return null;
+function blurBands(im){const iw=im.naturalWidth,ih=im.naturalHeight;if(!iw||!ih)return null;
   const W=240,Hh=Math.max(60,Math.round(W*ih/iw)),c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,W,Hh);
   const d=x.getImageData(0,0,W,Hh).data,g=new Float32Array(W*Hh);for(let i=0;i<W*Hh;i++)g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
-  const NS=6,sh=Math.floor((Hh-1)/NS),e=new Float32Array(W),tmp=new Float32Array(NS);for(let X=0;X<W-1;X++){for(let k=0;k<NS;k++){let t=0;for(let Y=k*sh;Y<(k+1)*sh;Y++){const o=Y*W+X;t+=Math.abs(g[o+1]-g[o])+Math.abs(g[o+W]-g[o])}tmp[k]=t/sh}const so=Array.from(tmp).sort((p,q)=>p-q);e[X]=(so[2]+so[3])/2}e[W-1]=e[W-2];
-  const sm=X=>(e[Math.max(0,X-1)]+e[X]+e[Math.min(W-1,X+1)])/3;
-  const mid=[];for(let X=Math.round(W*.38);X<Math.round(W*.62);X++)mid.push(sm(X));mid.sort((a,b)=>a-b);const ce=mid[mid.length>>1];if(ce<3)return null;
-  const t=ce*.38,lim=W*.46;let L=2,R=2;while(L<lim&&sm(L)<t)L++;while(R<lim&&sm(W-1-R)<t)R++;if(L<=2)L=0;if(R<=2)R=0;
-  const ok=(L>=W*.04&&R>=W*.04)||Math.max(L,R)>=W*.12;if(!ok)return null;
-  const step=X=>X>0&&X<W-2&&sm(X+2)>ce*.45;if((L&&!step(L))||(R&&!step(W-1-R-2)))return null;
-  const sc=iw/W,edge=(x0,dir)=>{const f=document.createElement('canvas');f.width=iw;f.height=ih;const fx=f.getContext('2d',{willReadFrequently:true});fx.drawImage(im,0,0);
-    const a=Math.max(1,Math.round(x0-sc*2)),b=Math.min(iw-2,Math.round(x0+sc*2)),D=fx.getImageData(0,0,iw,ih).data;let best=x0,bv=-1;
+  const gr=(X,Y)=>{const o=Y*W+X;return Math.abs(g[o+1]-g[o])+Math.abs(g[o+W]-g[o])};
+  /* energia por coluna (vert=0) ou por linha (vert=1), mediana de 6 faixas para ignorar selos/objetos */
+  const prof=vert=>{const N=vert?Hh-1:W-1,M=vert?W-1:Hh-1,NS=6,sh=Math.floor(M/NS),e=new Float32Array(N+1),tmp=[];
+    for(let a=0;a<N;a++){tmp.length=0;for(let k=0;k<NS;k++){let t=0;for(let b=k*sh;b<(k+1)*sh;b++)t+=vert?gr(b,a):gr(a,b);tmp.push(t/sh)}tmp.sort((p,q)=>p-q);e[a]=(tmp[2]+tmp[3])/2}e[N]=e[N-1];return e};
+  const bands=(e,lim)=>{const N=e.length,sm=a=>(e[Math.max(0,a-1)]+e[a]+e[Math.min(N-1,a+1)])/3;
+    const mid=[];for(let a=Math.round(N*.38);a<Math.round(N*.62);a++)mid.push(sm(a));mid.sort((p,q)=>p-q);const ce=mid[mid.length>>1];if(ce<3)return null;
+    const t=ce*.38;let A=2,B=2;while(A<N*lim&&sm(A)<t)A++;while(B<N*lim&&sm(N-1-B)<t)B++;if(A<=2)A=0;if(B<=2)B=0;
+    const step=a=>a>0&&a<N-2&&sm(a)>ce*.45;
+    const both=A>=N*.03&&B>=N*.03,one=Math.max(A,B)>=N*.12&&((A&&step(A+2))||(B&&step(N-3-B)));
+    return both||one?[A,B]:null};
+  const h=bands(prof(0),.46),v=bands(prof(1),.4);if(!h&&!v)return null;
+  const f=document.createElement('canvas');f.width=iw;f.height=ih;const fx=f.getContext('2d',{willReadFrequently:true});fx.drawImage(im,0,0);const D=fx.getImageData(0,0,iw,ih).data;
+  const sc=iw/W,sv=ih/Hh;
+  /* acha a linha exata onde a foto nítida começa */
+  const edgeX=x0=>{const a=Math.max(1,Math.round(x0-sc*2)),b=Math.min(iw-2,Math.round(x0+sc*2));let best=Math.round(x0),bv=-1;
     for(let X=a;X<=b;X++){let t=0;for(let Y=0;Y<ih;Y+=3){const o=(Y*iw+X)*4,q=o-4;t+=Math.abs(D[o]-D[q])+Math.abs(D[o+1]-D[q+1])+Math.abs(D[o+2]-D[q+2])}if(t>bv){bv=t;best=X}}return best};
-  return {l:L?edge(L*sc,1):0,r:R?iw-edge((W-R)*sc,-1):0}}
+  const edgeY=y0=>{const a=Math.max(1,Math.round(y0-sv*2)),b=Math.min(ih-2,Math.round(y0+sv*2));let best=Math.round(y0),bv=-1;
+    for(let Y=a;Y<=b;Y++){let t=0;for(let X=0;X<iw;X+=3){const o=(Y*iw+X)*4,q=o-iw*4;t+=Math.abs(D[o]-D[q])+Math.abs(D[o+1]-D[q+1])+Math.abs(D[o+2]-D[q+2])}if(t>bv){bv=t;best=Y}}return best};
+  return {l:h&&h[0]?edgeX(h[0]*sc):0,r:h&&h[1]?iw-edgeX((W-h[1])*sc):0,t:v&&v[0]?edgeY(v[0]*sv):0,b:v&&v[1]?ih-edgeY((Hh-v[1])*sv):0}}
 function fixFrom(im,u){if(FIXED.has(u))return FIXED.get(u);if(FIXP.has(u)&&FIXP.get(u)===null)return null;let out=null;
   try{const b=blurBands(im);if(b){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');
-    x.drawImage(im,0,0);x.fillStyle=SIDE;if(b.l)x.fillRect(0,0,b.l,c.height);if(b.r)x.fillRect(c.width-b.r,0,b.r,c.height);out=c.toDataURL('image/jpeg',.9);FIXED.set(u,out)}}catch(e){}
+    x.drawImage(im,0,0);x.fillStyle=SIDE;if(b.l)x.fillRect(0,0,b.l,c.height);if(b.r)x.fillRect(c.width-b.r,0,b.r,c.height);if(b.t)x.fillRect(0,0,c.width,b.t);if(b.b)x.fillRect(0,c.height-b.b,c.width,b.b);out=c.toDataURL('image/jpeg',.9);FIXED.set(u,out)}}catch(e){}
   if(!out)FIXP.set(u,null);return out}
 function fixImg(u){if(!u)return Promise.resolve(null);if(FIXED.has(u))return Promise.resolve(FIXED.get(u));if(FIXP.has(u)&&FIXP.get(u)===null)return Promise.resolve(null);
   return new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>res(fixFrom(im,u));im.onerror=()=>res(null);im.src=u})}
