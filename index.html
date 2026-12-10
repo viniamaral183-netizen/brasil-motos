@@ -237,6 +237,7 @@ header img{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}header a:hover img
 .abst svg{width:14px;height:14px}
 .dabs{display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;background:#FFF9C4;border:1px solid #e6c800;border-radius:14px}
 .dabs svg{width:30px;height:30px;flex:none;color:var(--navy)}
+.dabs+.dabs{margin-top:.6rem}
 .dabs b{display:block;color:var(--navy);font-weight:600}.dabs span{color:#4b5563;font-size:.9rem}
 .sec-r{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 .fchip{display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.5rem .95rem;font:500 .88rem Outfit,sans-serif;cursor:pointer;transition:all .2s}
@@ -479,6 +480,33 @@ footer::before{background:linear-gradient(90deg,var(--green),var(--yellow),var(-
 .sw input:checked+i::after{transform:translateX(18px)}
 .sw input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
 .sw span{display:flex;flex-direction:column;line-height:1.25}.sw small{color:var(--mut);font-size:.78rem}
+
+/* descrição e carro completo */
+.ta{display:block;margin:0 0 .8rem}
+.ta textarea{width:100%;min-height:110px;resize:vertical;background:var(--soft);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:.7rem .8rem;font:400 .98rem/1.5 Outfit,sans-serif}
+.ta textarea:focus{border-color:var(--ink);outline:0}
+.ta .cnt{display:block;text-align:right;font-size:.75rem;color:var(--mut);margin-top:.25rem}
+.ddesc{border-top:1px solid var(--line);padding-top:1rem}
+.ddesc h3{font:500 .95rem Outfit,sans-serif;letter-spacing:0;text-transform:none;margin:0 0 .4rem;color:var(--ink)}
+.ddesc p{margin:0;color:#3b424c;font-size:.95rem;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+
+/* vídeo */
+#gvid{position:absolute;inset:0;z-index:1;background:#000}
+#gvid video,#gvid iframe{display:block;width:100%;height:100%;border:0;object-fit:contain;background:#000}
+.gn{z-index:2}
+.th .vt{position:relative}
+.th .pl{position:absolute;inset:0;display:grid;place-items:center;background:#11141880}
+.th .pl svg{width:22px;height:22px;fill:#fff}
+.vdb svg{fill:#fff}
+.vcur{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;padding:.65rem .9rem;border:1px solid var(--line);border-radius:12px;background:#fff;margin:0 0 .8rem;font-size:.9rem}
+.vprog{position:relative;height:32px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin:0 0 .8rem}
+.vprog i{position:absolute;left:0;top:0;bottom:0;width:0;background:#009C3B40;transition:width .2s}
+.vprog span{position:relative;display:block;text-align:center;line-height:30px;font-size:.84rem;color:var(--ink)}
+
+/* fundo branco para fotos em pé */
+.cframe{background:#eef0f3}
+.gm{background:#eef0f3}
+.gm .gbg{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head>
 <body>
@@ -605,8 +633,11 @@ footer::before{background:linear-gradient(90deg,var(--green),var(--yellow),var(-
     </div>
     <div class="flags">
       <label class="sw" for="fabs"><input type="checkbox" id="fabs"><i aria-hidden="true"></i><span>Freio ABS<small>Mostra o selo ABS na foto</small></span></label>
+      <label class="sw" for="fubs" id="ubsBox"><input type="checkbox" id="fubs"><i aria-hidden="true"></i><span>Sistema UBS<small>Mostra o selo UBS na foto</small></span></label>
+      <label class="sw" for="fcomp" id="compBox" hidden><input type="checkbox" id="fcomp"><i aria-hidden="true"></i><span>Carro completo<small>Mostra o selo Completo na foto</small></span></label>
       <label class="sw" for="fdest"><input type="checkbox" id="fdest"><i aria-hidden="true"></i><span>Destaque<small>Aparece primeiro na página inicial</small></span></label>
     </div>
+    <label class="ta" for="fdesc">Descrição (opcional)<textarea id="fdesc" maxlength="1500" placeholder="Ex.: único dono, revisões em dia, pneus novos, manual e chave reserva."></textarea><span class="cnt" id="fdescN">0 / 1500</span></label>
     <div class="f">
       <div><label for="ff">Foto principal: enviar do aparelho</label><input id="ff" type="file" accept="image/*"></div>
       <div><label for="fu">ou colar o link da foto</label><input id="fu" placeholder="https://..."></div>
@@ -621,6 +652,9 @@ footer::before{background:linear-gradient(90deg,var(--green),var(--yellow),var(-
     <div class="cprev" id="cprev" hidden><img id="cprevImg" alt=""><div><b id="cprevT">Foto principal pronta</b><button class="btn btn-ghost sm" id="cAgain" type="button">Ajustar enquadramento</button></div></div>
     <div class="f"><div><label for="fx">Fotos extras (várias, opcional)</label><input id="fx" type="file" accept="image/*" multiple></div><div><label>Fotos extras salvas</label><p id="fxInfo" style="margin:.3rem 0;color:var(--mut)">0 fotos extras</p><button class="btn btn-ghost sm" id="fxClear" type="button">Limpar fotos extras</button></div></div>
     <div class="xl" id="fxList"></div>
+    <div class="f"><div><label for="fv">Vídeo: enviar do aparelho (até 50 MB, opcional)</label><input id="fv" type="file" accept="video/mp4,video/quicktime,video/webm,video/*"></div><div><label for="fvu">ou colar o link do YouTube</label><input id="fvu" placeholder="https://youtu.be/..."></div></div>
+    <div class="vcur" id="vcur" hidden><span id="vcurT"></span><button class="btn btn-r sm" id="vdel" type="button">Remover vídeo</button></div>
+    <div class="vprog" id="vprog" hidden><i id="vbar"></i><span id="vpct"></span></div>
     <p class="err" id="fErr"></p>
     <div class="row"><button class="btn btn-dark sm" id="save" type="button">Salvar</button><button class="btn btn-ghost sm" id="cancel" type="button" hidden>Cancelar edição</button></div>
     <hr>
@@ -631,8 +665,8 @@ footer::before{background:linear-gradient(90deg,var(--green),var(--yellow),var(-
 
 <div class="ov" id="dov"><div class="dm" role="dialog" aria-modal="true" aria-label="Detalhes">
   <button class="x dx" id="dclose" type="button" aria-label="Fechar">×</button>
-  <div class="dg"><div class="gm"><img id="gbg" class="gbg" alt="" aria-hidden="true"><img id="gimg" alt=""><button class="gn p" id="gp" type="button" aria-label="Foto anterior">‹</button><button class="gn n" id="gn" type="button" aria-label="Próxima foto">›</button></div><div class="th" id="gth"></div></div>
-  <div class="di"><p class="kick" id="dkick"></p><h2 id="dnome"></h2><div class="price" id="dpreco"></div><div id="dabs"></div><dl class="feat" id="dspec"></dl><a class="btn btn-wa" id="dwa" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+  <div class="dg"><div class="gm"><img id="gbg" class="gbg" alt="" aria-hidden="true"><img id="gimg" alt=""><div id="gvid" hidden></div><button class="gn p" id="gp" type="button" aria-label="Foto anterior">‹</button><button class="gn n" id="gn" type="button" aria-label="Próxima foto">›</button></div><div class="th" id="gth"></div></div>
+  <div class="di"><p class="kick" id="dkick"></p><h2 id="dnome"></h2><div class="price" id="dpreco"></div><div id="dabs"></div><dl class="feat" id="dspec"></dl><div class="ddesc" id="ddesc" hidden><h3 id="ddescT"></h3><p id="ddescP"></p></div><a class="btn btn-wa" id="dwa" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
 </div></div>
 
 <script>
@@ -665,7 +699,7 @@ function errMsg(e){if(e.status===401||e.status===403)return 'Sem permissão ou s
 async function tok(){if(!sess)throw Object.assign(new Error('Entre novamente.'),{status:401});
   if(Date.now()>sess.exp-30000){const j=await sb('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:H(0,{'Content-Type':'application/json'}),body:JSON.stringify({refresh_token:sess.rt})});sess={t:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000}}
   return sess.t}
-const fromRow=r=>({id:r.id,modelo:r.modelo,ano:r.ano,km:r.km,cc:String(r.motor).split('|')[0],abs:String(r.motor).split('|').slice(1).includes('ABS'),dest:String(r.motor).split('|').slice(1).includes('DEST'),preco:Number(r.preco)||0,img:(r.fotos||[])[0]||'',fotos:(r.fotos||[]).slice(1)});
+const fromRow=r=>({id:r.id,modelo:r.modelo,ano:r.ano,km:r.km,cc:String(r.motor).split('|')[0],abs:String(r.motor).split('|').slice(1).includes('ABS'),dest:String(r.motor).split('|').slice(1).includes('DEST'),ubs:String(r.motor).split('|').slice(1).includes('UBS'),comp:String(r.motor).split('|').slice(1).includes('COMP'),desc:r.descricao||'',video:r.video||'',preco:Number(r.preco)||0,img:(r.fotos||[])[0]||'',fotos:(r.fotos||[]).slice(1)});
 function heroPic(){}
 async function loadAll(){
   try{const rows=await sb('/rest/v1/veiculos?select=*&order=criado_em.desc',{headers:H()});
@@ -677,7 +711,7 @@ async function up(d,tipo){if(!d.startsWith('data:'))return d;
   await sb('/storage/v1/object/fotos/'+p,{method:'POST',headers:H(await tok(),{'Content-Type':'image/jpeg'}),body:b});
   return SB+'/storage/v1/object/public/fotos/'+p}
 const waLink=t=>'https://wa.me/'+CFG.wa+(t?'?text='+encodeURIComponent(t):'');
-const msg=(t,m)=>`Olá, Brasil Motos! Tenho interesse ${K[t].art} ${m.modelo}.\nAno: ${m.ano}\nKM: ${nf(m.km)}\n${specLabel(t,m)}: ${K[t].fmt(m.cc)}${m.abs?'\nFreios: ABS':''}\nPreço: ${brl(m.preco)}\nAinda está disponível?`;
+const msg=(t,m)=>`Olá, Brasil Motos! Tenho interesse ${K[t].art} ${m.modelo}.\nAno: ${m.ano}\nKM: ${nf(m.km)}\n${specLabel(t,m)}: ${K[t].fmt(m.cc)}${m.abs||m.ubs?'\nFreios: '+[m.abs&&'ABS',m.ubs&&'UBS'].filter(Boolean).join(' e '):''}${m.comp?'\nCarro completo':''}\nPreço: ${brl(m.preco)}\nAinda está disponível?`;
 const WA='M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.1-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.6-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.3.1.1.1.6-.1 1.2z';
 const WAI=`<svg viewBox="0 0 24 24"><path d="${WA}"/></svg>`;
 const ico={
@@ -697,9 +731,31 @@ const SI={cal:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="1
 const uval=(t,m)=>{const v=String(K[t].fmt(m.cc)),r=t==='motos'&&v.match(/^([\d.,]+)\s*([a-zA-Z]+)$/);return r?esc(r[1])+'<small>'+esc(r[2])+'</small>':esc(v)};
 const pr=n=>Number(n)>0?'<span class="price"><small>R$</small>'+nf(n)+'</span>':'<span class="price ask">Preço sob consulta</span>';
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+/* fotos antigas: acha as laterais borradas e pinta de branco */
+const SIDE='#eef0f3',FIXED=new Map(),FIXP=new Map();
+function blurBands(im){const iw=im.naturalWidth,ih=im.naturalHeight;if(!iw||!ih||ih>iw*1.05)return null;
+  const W=240,Hh=Math.max(60,Math.round(W*ih/iw)),c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,W,Hh);
+  const d=x.getImageData(0,0,W,Hh).data,g=new Float32Array(W*Hh);for(let i=0;i<W*Hh;i++)g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+  const NS=6,sh=Math.floor((Hh-1)/NS),e=new Float32Array(W),tmp=new Float32Array(NS);for(let X=0;X<W-1;X++){for(let k=0;k<NS;k++){let t=0;for(let Y=k*sh;Y<(k+1)*sh;Y++){const o=Y*W+X;t+=Math.abs(g[o+1]-g[o])+Math.abs(g[o+W]-g[o])}tmp[k]=t/sh}const so=Array.from(tmp).sort((p,q)=>p-q);e[X]=(so[2]+so[3])/2}e[W-1]=e[W-2];
+  const sm=X=>(e[Math.max(0,X-1)]+e[X]+e[Math.min(W-1,X+1)])/3;
+  const mid=[];for(let X=Math.round(W*.38);X<Math.round(W*.62);X++)mid.push(sm(X));mid.sort((a,b)=>a-b);const ce=mid[mid.length>>1];if(ce<3)return null;
+  const t=ce*.38,lim=W*.46;let L=2,R=2;while(L<lim&&sm(L)<t)L++;while(R<lim&&sm(W-1-R)<t)R++;if(L<=2)L=0;if(R<=2)R=0;
+  const ok=(L>=W*.04&&R>=W*.04)||Math.max(L,R)>=W*.12;if(!ok)return null;
+  const step=X=>X>0&&X<W-2&&sm(X+2)>ce*.45;if((L&&!step(L))||(R&&!step(W-1-R-2)))return null;
+  const sc=iw/W,edge=(x0,dir)=>{const f=document.createElement('canvas');f.width=iw;f.height=ih;const fx=f.getContext('2d',{willReadFrequently:true});fx.drawImage(im,0,0);
+    const a=Math.max(1,Math.round(x0-sc*2)),b=Math.min(iw-2,Math.round(x0+sc*2)),D=fx.getImageData(0,0,iw,ih).data;let best=x0,bv=-1;
+    for(let X=a;X<=b;X++){let t=0;for(let Y=0;Y<ih;Y+=3){const o=(Y*iw+X)*4,q=o-4;t+=Math.abs(D[o]-D[q])+Math.abs(D[o+1]-D[q+1])+Math.abs(D[o+2]-D[q+2])}if(t>bv){bv=t;best=X}}return best};
+  return {l:L?edge(L*sc,1):0,r:R?iw-edge((W-R)*sc,-1):0}}
+function fixImg(u){if(!u)return Promise.resolve(null);if(FIXP.has(u))return FIXP.get(u);
+  const pr=new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';im.decoding='async';
+    im.onload=()=>{try{const b=blurBands(im);if(!b)return res(null);const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');
+      x.drawImage(im,0,0);x.fillStyle=SIDE;if(b.l)x.fillRect(0,0,b.l,c.height);if(b.r)x.fillRect(c.width-b.r,0,b.r,c.height);const out=c.toDataURL('image/jpeg',.9);FIXED.set(u,out);res(out)}catch(e){res(null)}};
+    im.onerror=()=>res(null);im.src=u});FIXP.set(u,pr);return pr}
+function fixAll(root){(root||document).querySelectorAll('img[data-fx]').forEach(el=>{const u=el.dataset.fx;if(FIXED.has(u)){if(el.src!==FIXED.get(u))el.src=FIXED.get(u);return}fixImg(u).then(o=>{if(o&&el.isConnected&&el.dataset.fx===u)el.src=o})})}
 const GO='<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>';
 function card(t,m){return `<article class="card rv" data-t="${t}" data-id="${esc(m.id)}" tabindex="0" role="button" aria-label="Ver detalhes de ${esc(m.modelo)}">
-  <div class="stage">${m.abs||m.dest?'<div class="bdg">'+(m.abs?'<span class="absb">'+SHI+'ABS</span>':'')+(m.dest?'<span class="dstb">'+STAR+'Destaque</span>':'')+'</div>':''}<img src="${esc(m.img)}" alt="${esc(m.modelo)}" loading="lazy"></div>
+  <div class="stage">${m.abs||m.ubs||m.comp||m.dest||m.video?'<div class="bdg">'+(m.abs?'<span class="absb">'+SHI+'ABS</span>':'')+(m.ubs?'<span class="absb">'+SHI+'UBS</span>':'')+(m.comp?'<span class="absb">'+SHI+'Completo</span>':'')+(m.dest?'<span class="dstb">'+STAR+'Destaque</span>':'')+(m.video?'<span class="dstb vdb">'+PLAY+'Vídeo</span>':'')+'</div>':''}<img src="${esc(FIXED.get(m.img)||m.img)}" data-fx="${esc(m.img)}" alt="${esc(m.modelo)}" loading="lazy"></div>
   <div class="cb"><h3>${esc(m.modelo)}</h3>
   <dl class="specs"><div><dt>Ano</dt><dd>${esc(m.ano)}</dd></div><div><dt>KM</dt><dd>${nf(m.km)}</dd></div><div><dt>${specLabel(t,m)}</dt><dd>${uval(t,m)}</dd></div></dl>
   <div class="prow">${pr(m.preco)}${GO}</div>
@@ -723,6 +779,7 @@ function render(t,quiet){const k=K[t],all=S[t],nA=all.filter(m=>m.abs).length;
   const home=all.filter(m=>m.dest).concat(all.filter(m=>!m.dest));
   $(k.grid+'H').innerHTML=out(home.slice(0,HOME_MAX),0)+(state==='ok'&&all.length>HOME_MAX?`<a class="more" href="#${t}">Ver as ${nome(all.length)}</a>`:'');
   if(quiet)$(k.grid).querySelectorAll('.rv').forEach(e=>e.classList.add('vis'));
+  fixAll($(k.grid));fixAll($(k.grid+'H'));
   if(t==='motos'){$('absF').hidden=!nA;if(!nA&&absOnly){absOnly=false;$('absF').setAttribute('aria-pressed','false')}}
   watch()}
 /* animação ao rolar */
@@ -769,8 +826,8 @@ let tab='motos',editing=null,pendingImg='',pendingX=[];
 const ov=$('ov');
 function updX(){$('fxInfo').textContent=pendingX.length+(pendingX.length===1?' foto extra':' fotos extras')+(pendingX.length?'. Toque em Ajustar para mudar o enquadramento.':'');
   $('fxList').innerHTML=pendingX.map((u,i)=>`<div class="xi${CR.on&&CR.target===i?' on':''}"><img src="${esc(u)}" alt="Foto extra ${i+1}"><div><button type="button" class="btn btn-ghost sm" data-xa="${i}">Ajustar</button><button type="button" class="btn btn-r sm" data-xr="${i}" aria-label="Remover foto extra ${i+1}">Remover</button></div></div>`).join('')}
-function clearForm(){CR.on=false;CR.img=null;CR.src='';CR.target='main';$('crop').hidden=true;$('cprev').hidden=true;editing=null;pendingImg='';pendingX=[];updX();['fx','fm','fa','fk','fc','fp','fu','ff'].forEach(i=>$(i).value='');$('ft').textContent='Adicionar '+(tab==='motos'?'moto':'carro');$('cancel').hidden=true;$('fErr').textContent='';$('fcu').value='cc';$('fabs').checked=false;$('fdest').checked=false;unitUi()}
-function setTab(t){tab=t;$('unitBox').hidden=t!=='motos';document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('lc').textContent=K[t].lab;$('fc').type=K[t].num?'number':'text';$('fc').placeholder=K[t].ph;$('lt').textContent=K[t].lt;clearForm();list()}
+function clearForm(){CR.on=false;CR.img=null;CR.src='';CR.target='main';$('crop').hidden=true;$('cprev').hidden=true;editing=null;pendingImg='';pendingX=[];updX();['fx','fm','fa','fk','fc','fp','fu','ff'].forEach(i=>$(i).value='');$('ft').textContent='Adicionar '+(tab==='motos'?'moto':'carro');$('cancel').hidden=true;$('fErr').textContent='';$('fcu').value='cc';$('fabs').checked=false;$('fubs').checked=false;$('fcomp').checked=false;$('fdest').checked=false;$('fdesc').value='';descN();vidFile=null;vidUrl='';vidOld='';$('fv').value='';$('fvu').value='';$('vprog').hidden=true;updV();unitUi()}
+function setTab(t){tab=t;$('ubsBox').hidden=t!=='motos';$('compBox').hidden=t!=='carros';$('unitBox').hidden=t!=='motos';document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('lc').textContent=K[t].lab;$('fc').type=K[t].num?'number':'text';$('fc').placeholder=K[t].ph;$('lt').textContent=K[t].lt;clearForm();list()}
 function lock(){$('login').hidden=false;$('panel').hidden=true;$('pw').value='';$('pe').value='';sess=null;$('pwErr').textContent='';tab='motos';clearForm()}
 function open(){lock();ov.classList.add('on');setTimeout(()=>$('pe').focus(),50)}
 function closeM(){ov.classList.remove('on');lock()}
@@ -787,7 +844,7 @@ async function login(){const em=$('pe').value.trim(),pw=$('pw').value;
 $('enter').onclick=login;['pe','pw'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')login()}));
 $('tabs').onclick=e=>{const b=e.target.closest('.tb');if(b)setTab(b.dataset.t)};
 function list(){const a=S[tab];
-  $('list').innerHTML=a.length?a.map(m=>`<div class="li"><img src="${esc(m.img)}" alt=""><div><b>${esc(m.modelo)}</b><span>${esc(m.ano)} | ${nf(m.km)} km | ${esc(K[tab].fmt(m.cc))}${m.abs?' | ABS':''}${m.dest?' | Destaque':''} | ${brl(m.preco)}</span></div>
+  $('list').innerHTML=a.length?a.map(m=>`<div class="li"><img src="${esc(m.img)}" alt=""><div><b>${esc(m.modelo)}</b><span>${esc(m.ano)} | ${nf(m.km)} km | ${esc(K[tab].fmt(m.cc))}${m.abs?' | ABS':''}${m.ubs?' | UBS':''}${m.comp?' | Completo':''}${m.dest?' | Destaque':''}${m.video?' | Vídeo':''} | ${brl(m.preco)}</span></div>
   <button class="btn btn-ghost sm" data-e="${esc(m.id)}" type="button">Editar</button><button class="btn btn-r sm" data-d="${esc(m.id)}" type="button">Retirar</button></div>`).join(''):'<p style="color:var(--mut)">Nada cadastrado aqui. Adicione acima.</p>'}
 $('list').onclick=async e=>{
   const bt=e.target.closest('button');if(!bt)return;const d=bt.dataset.d,ed=bt.dataset.e;
@@ -795,12 +852,36 @@ $('list').onclick=async e=>{
     bt.disabled=true;bt.textContent='Retirando...';$('fErr').textContent='';
     try{const m=S[tab].find(x=>x.id===d),t=await tok();
       await sb('/rest/v1/veiculos?id=eq.'+encodeURIComponent(d),{method:'DELETE',headers:H(t)});
-      if(m)[m.img].concat(m.fotos||[]).forEach(u=>{const i=u.indexOf('/object/public/fotos/');if(i>-1)fetch(SB+'/storage/v1/object/fotos/'+u.slice(i+21),{method:'DELETE',headers:H(t)}).catch(()=>{})});
+      if(m)[m.img].concat(m.fotos||[],m.video?[m.video]:[]).forEach(u=>{const i=u.indexOf('/object/public/fotos/');if(i>-1)fetch(SB+'/storage/v1/object/fotos/'+u.slice(i+21),{method:'DELETE',headers:H(t)}).catch(()=>{})});
       await loadAll()}
     catch(err){$('fErr').textContent=errMsg(err);bt.disabled=false;bt.textContent='Retirar';bt.dataset.c=''}}
-  if(ed){const m=S[tab].find(x=>x.id===ed);if(!m)return;editing=ed;pendingImg=m.img;CR.on=false;CR.img=null;CR.src='';CR.target='main';$('crop').hidden=true;$('cprevImg').src=m.img;$('cprevT').textContent='Foto principal atual';$('cprev').hidden=false;pendingX=(m.fotos||[]).slice();updX();$('fm').value=m.modelo;$('fa').value=m.ano;$('fk').value=m.km;if(tab==='motos'){$('fc').value=String(m.cc).replace(/[^\d]/g,'');$('fcu').value=isW(m.cc)?'W':'cc';unitUi()}else $('fc').value=m.cc;$('fabs').checked=!!m.abs;$('fdest').checked=!!m.dest;$('fp').value=m.preco;$('fu').value='';$('ft').textContent='Editando: '+m.modelo;$('cancel').hidden=false;$('fm').focus()}
+  if(ed){const m=S[tab].find(x=>x.id===ed);if(!m)return;editing=ed;pendingImg=m.img;CR.on=false;CR.img=null;CR.src='';CR.target='main';$('crop').hidden=true;$('cprevImg').src=m.img;$('cprevT').textContent='Foto principal atual';$('cprev').hidden=false;pendingX=(m.fotos||[]).slice();updX();$('fm').value=m.modelo;$('fa').value=m.ano;$('fk').value=m.km;if(tab==='motos'){$('fc').value=String(m.cc).replace(/[^\d]/g,'');$('fcu').value=isW(m.cc)?'W':'cc';unitUi()}else $('fc').value=m.cc;$('fabs').checked=!!m.abs;$('fubs').checked=!!m.ubs;$('fcomp').checked=!!m.comp;$('fdest').checked=!!m.dest;$('fdesc').value=m.desc||'';descN();vidFile=null;vidUrl=m.video||'';vidOld=vidUrl;$('fv').value='';$('fvu').value='';updV();$('fp').value=m.preco;$('fu').value='';$('ft').textContent='Editando: '+m.modelo;$('cancel').hidden=false;$('fm').focus()}
 };
 $('cancel').onclick=clearForm;
+let vidFile=null,vidUrl='',vidOld='';
+const VMAX=50*1024*1024,mb=n=>(n/1048576).toFixed(n<10485760?1:0).replace('.',',');
+const ytId=u=>{const r=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);return r?r[1]:''};
+function updV(){const l=$('fvu').value.trim();let t='';
+  if(l)t=ytId(l)?'Vídeo do YouTube pronto. Será salvo junto com o veículo.':'Esse link não é do YouTube. Cole um link do youtube.com ou youtu.be.';
+  else if(vidFile)t='Vídeo escolhido: '+vidFile.name+' ('+(vidFile.size<1048576?'menos de 1':mb(vidFile.size))+' MB). Será enviado ao clicar em Salvar.';
+  else if(vidUrl)t=ytId(vidUrl)?'Vídeo atual: link do YouTube.':'Vídeo atual: enviado do aparelho.';
+  $('vcurT').textContent=t;$('vcur').hidden=!t}
+function delSt(u,t){const i=String(u).indexOf('/object/public/fotos/');if(i>-1)fetch(SB+'/storage/v1/object/fotos/'+u.slice(i+21),{method:'DELETE',headers:H(t)}).catch(()=>{})}
+function upVid(f,tipo,onp){return new Promise(async(res,rej)=>{try{const t=await tok(),ext=((f.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4').slice(0,5),
+    p=tipo+'/videos/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext,x=new XMLHttpRequest();
+    x.open('POST',SB+'/storage/v1/object/fotos/'+p);x.setRequestHeader('apikey',KEY);x.setRequestHeader('Authorization','Bearer '+t);x.setRequestHeader('Content-Type',f.type||'video/mp4');
+    x.upload.onprogress=e=>{if(e.lengthComputable)onp(e.loaded/e.total)};
+    x.onload=()=>{if(x.status<300)return res(SB+'/storage/v1/object/public/fotos/'+p);let m='';try{const j=JSON.parse(x.responseText);m=j.message||j.error||''}catch(e){}
+      if(x.status===413||/exceeded|too large|maximum/i.test(m))m='O vídeo passou do limite de tamanho do servidor. Envie um vídeo mais curto ou use um link do YouTube.';
+      rej(Object.assign(new Error(m||('Erro '+x.status+' ao enviar o vídeo')),{status:x.status===413?0:x.status}))};
+    x.onerror=()=>rej(new TypeError('failed to fetch'));x.send(f)}catch(e){rej(e)}})}
+$('fv').onchange=e=>{const f=e.target.files[0];$('fErr').textContent='';if(!f)return;
+  if(f.size>VMAX){$('fErr').textContent='Esse vídeo tem '+mb(f.size)+' MB e o limite é 50 MB. Grave um vídeo mais curto ou envie ao YouTube e cole o link.';e.target.value='';return}
+  vidFile=f;$('fvu').value='';updV()};
+$('fvu').addEventListener('input',()=>{if($('fvu').value.trim()){vidFile=null;$('fv').value=''}updV()});
+$('vdel').onclick=()=>{vidFile=null;vidUrl='';$('fv').value='';$('fvu').value='';updV()};
+function descN(){$('fdescN').textContent=$('fdesc').value.length+' / 1500'}
+$('fdesc').addEventListener('input',descN);
 $('fcu').onchange=unitUi;
 function unitUi(){if(tab!=='motos')return;const w=$('fcu').value==='W';$('lc').textContent=w?'Potência (watts)':'Cilindrada (cc)';$('fc').placeholder=w?'2000':'321'}
 function shrink(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
@@ -826,8 +907,8 @@ function crOpen(src,cors,target){const im=new Image();if(cors)im.crossOrigin='an
   im.onerror=()=>{$('fErr').textContent='Não consegui abrir essa foto para ajustar. Envie a foto de novo pelo aparelho.'};im.src=src}
 function crExport(){crW();const OW=1200,OH=900,k=OW/CR.W,c=document.createElement('canvas');c.width=OW;c.height=OH;const x=c.getContext('2d');
   const iw=CR.img.naturalWidth*CR.sc*k,ih=CR.img.naturalHeight*CR.sc*k;
-  x.fillStyle='#e3e6ea';x.fillRect(0,0,OW,OH);
-  if(iw<OW-1||ih<OH-1){try{const s=Math.max(OW/CR.img.naturalWidth,OH/CR.img.naturalHeight);x.filter='blur(28px) brightness(.85)';x.drawImage(CR.img,(OW-CR.img.naturalWidth*s)/2-40,(OH-CR.img.naturalHeight*s)/2-40,CR.img.naturalWidth*s+80,CR.img.naturalHeight*s+80);x.filter='none'}catch(e){}}
+  x.fillStyle=SIDE;x.fillRect(0,0,OW,OH);
+  if(0){try{const s=Math.max(OW/CR.img.naturalWidth,OH/CR.img.naturalHeight);x.filter='blur(28px) brightness(.85)';x.drawImage(CR.img,(OW-CR.img.naturalWidth*s)/2-40,(OH-CR.img.naturalHeight*s)/2-40,CR.img.naturalWidth*s+80,CR.img.naturalHeight*s+80);x.filter='none'}catch(e){}}
   x.drawImage(CR.img,CR.ox*k,CR.oy*k,iw,ih);return c.toDataURL('image/jpeg',.86)}
 function crDone(){let out;try{out=crExport()}catch(e){$('fErr').textContent='Não consegui ajustar esta foto salva. Para mudar o enquadramento, envie a foto de novo pelo aparelho.';return false}
   const tg=CR.target;CR.on=false;$('crop').hidden=true;$('fErr').textContent='';
@@ -864,25 +945,36 @@ $('save').onclick=async()=>{
   if(CR.on&&!crDone())return;
   const img=$('fu').value.trim()||pendingImg;
   if(!modelo||!ano||km===''||!cc||!img){$('fErr').textContent='Preencha modelo, ano, KM, '+K[tab].spec.toLowerCase()+' e escolha uma foto.';return}
+  const vl=$('fvu').value.trim();if(vl&&!ytId(vl)){$('fErr').textContent='O link do vídeo precisa ser do YouTube (youtube.com ou youtu.be).';return}
   const b=$('save');b.disabled=true;b.textContent='Salvando...';$('fErr').textContent='';
   try{const tipo=tab==='motos'?'moto':'carro',main=await up(img,tipo),ex=[];
     for(const x of pendingX)ex.push(await up(x,tipo));
-    const row={tipo,modelo,ano:+ano,km:+km,motor:(tab==='motos'?cc+' '+$('fcu').value:String(cc).replace(/\|/g,'/'))+($('fabs').checked?'|ABS':'')+($('fdest').checked?'|DEST':''),preco:+preco||0,fotos:[main].concat(ex)},t=await tok(),h=H(t,{'Content-Type':'application/json'});
+    let video=vl||(vidFile?null:vidUrl)||null;
+    if(!vl&&vidFile){$('vprog').hidden=false;const sp=v=>{$('vbar').style.width=Math.round(v*100)+'%';$('vpct').textContent='Enviando vídeo... '+Math.round(v*100)+'%'};sp(0);
+      try{video=await upVid(vidFile,tipo,sp)}finally{$('vprog').hidden=true}}
+    const row={tipo,modelo,ano:+ano,km:+km,motor:(tab==='motos'?cc+' '+$('fcu').value:String(cc).replace(/\|/g,'/'))+($('fabs').checked?'|ABS':'')+(tab==='motos'&&$('fubs').checked?'|UBS':'')+(tab==='carros'&&$('fcomp').checked?'|COMP':'')+($('fdest').checked?'|DEST':''),preco:+preco||0,fotos:[main].concat(ex),descricao:$('fdesc').value.trim()||null,video},t=await tok(),h=H(t,{'Content-Type':'application/json'});
     if(editing)await sb('/rest/v1/veiculos?id=eq.'+encodeURIComponent(editing),{method:'PATCH',headers:h,body:JSON.stringify(row)});
     else await sb('/rest/v1/veiculos',{method:'POST',headers:h,body:JSON.stringify(row)});
+    if(vidOld&&vidOld!==video)delSt(vidOld,t);
     clearForm();await loadAll()}
   catch(e){$('fErr').textContent=errMsg(e)}
   b.disabled=false;b.textContent='Salvar'};
 /* detalhes */
 let gal=[],gi=0;
-function showG(i){gi=(i+gal.length)%gal.length;const gm=$('gimg');gm.classList.remove('sw');void gm.offsetWidth;gm.classList.add('sw');gm.src=gal[gi];$('gbg').src=gal[gi];const mu=gal.length>1;$('gp').hidden=$('gn').hidden=$('gth').hidden=!mu;$('gth').innerHTML=gal.map((u,k)=>`<button type="button" data-k="${k}" class="${k===gi?'on':''}" aria-label="Foto ${k+1}"><img src="${esc(u)}" alt=""></button>`).join('')}
-function openD(t,id){const m=S[t].find(x=>x.id===id);if(!m)return;gal=[m.img].concat(m.fotos||[]);$('gimg').alt=m.modelo;
+function vidHTML(u){const y=ytId(u);return y?`<iframe src="https://www.youtube-nocookie.com/embed/${y}?rel=0&playsinline=1" title="Vídeo do veículo" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<video src="${esc(u)}" controls playsinline preload="metadata"></video>`}
+function showG(i){gi=(i+gal.length)%gal.length;const g=gal[gi],gm=$('gimg'),gv=$('gvid');gv.innerHTML='';
+  if(g.v){gm.hidden=true;gv.hidden=false;$('gbg').src=gal[0].u;gv.innerHTML=vidHTML(g.v)}
+  else{gv.hidden=true;gm.hidden=false;gm.classList.remove('sw');void gm.offsetWidth;gm.classList.add('sw');gm.src=FIXED.get(g.u)||g.u;$('gbg').src=g.u;const cur=gi;fixImg(g.u).then(o=>{if(o&&gi===cur&&$('dov').classList.contains('on'))gm.src=o})}
+  const mu=gal.length>1;$('gp').hidden=$('gn').hidden=$('gth').hidden=!mu;
+  $('gth').innerHTML=gal.map((x,k)=>x.v?`<button type="button" data-k="${k}" class="vt ${k===gi?'on':''}" aria-label="Vídeo"><img src="${esc(gal[0].u)}" alt=""><span class="pl">${PLAY}</span></button>`:`<button type="button" data-k="${k}" class="${k===gi?'on':''}" aria-label="Foto ${k+1}"><img src="${esc(x.u)}" alt=""></button>`).join('')}
+function openD(t,id){const m=S[t].find(x=>x.id===id);if(!m)return;gal=[{u:m.img}].concat(m.video?[{v:m.video}]:[],(m.fotos||[]).map(u=>({u})));$('gimg').alt=m.modelo;
   $('dkick').textContent=t==='motos'?'Moto disponível':'Carro disponível';
   $('dnome').textContent=m.modelo;$('dpreco').textContent=brl(m.preco);
   $('dspec').innerHTML=`<div>${svg('cal')}<dt>Ano</dt><dd>${esc(m.ano)}</dd></div><div>${svg('km')}<dt>Quilometragem</dt><dd>${nf(m.km)} km</dd></div><div>${svg(specIcon(t,m))}<dt>${specLabel(t,m)}</dt><dd>${esc(K[t].fmt(m.cc))}</dd></div>`;
-  $('dabs').innerHTML=m.abs?'<div class="dabs">'+SHI+'<div><b>Freio ABS</b><span>Mais segurança e controle na frenagem.</span></div></div>':'';
+  $('dabs').innerHTML=(m.abs?'<div class="dabs">'+SHI+'<div><b>Freio ABS</b><span>Mais segurança e controle na frenagem.</span></div></div>':'')+(m.ubs?'<div class="dabs">'+SHI+'<div><b>Sistema UBS</b><span>Frenagem combinada: o pedal aciona os freios traseiro e dianteiro juntos.</span></div></div>':'')+(m.comp?'<div class="dabs">'+SHI+'<div><b>Carro completo</b><span>Ar-condicionado, direção, vidros e travas elétricas.</span></div></div>':'');
+  $('ddesc').hidden=!m.desc;$('ddescT').textContent=t==='motos'?'Sobre esta moto':'Sobre este carro';$('ddescP').textContent=m.desc||'';
   $('dwa').href=waLink(msg(t,m));$('dwa').innerHTML=WAI+'Falar no WhatsApp';showG(0);$('dov').classList.add('on')}
-function closeD(){$('dov').classList.remove('on')}
+function closeD(){$('dov').classList.remove('on');$('gvid').innerHTML=''}
 const opener=e=>{const cl=e.target.closest('[data-clear]');if(cl){clearF(cl.dataset.clear);return}if(e.target.closest('a'))return;const c=e.target.closest('[data-id]');if(c)openD(c.dataset.t,c.dataset.id)};
 ['grid','gridC','gridH','gridCH'].forEach(i=>{$(i).onclick=opener;$(i).onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.id){e.preventDefault();openD(e.target.dataset.t,e.target.dataset.id)}}});
 $('gth').onclick=e=>{const b=e.target.closest('button');if(b)showG(+b.dataset.k)};
